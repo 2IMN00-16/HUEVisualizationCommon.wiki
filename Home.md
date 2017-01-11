@@ -1,6 +1,6 @@
 Documentation for the common part of the HUEVisualization. The classes defined in this project are to be used by the actual HUEVisualizer as well as the Android application. 
 
-The basic workings of it is that the settings contain a bunch of commands that lead to actions being executed. The commands are to be executed when an event occurs. For a definition of actions see issue 5. For a definition of events see issue 4. 
+The basic workings of it is that the settings contain a bunch of commands that lead to actions being executed. The commands are to be executed when an event occurs. For a definition of actions see [issue 5](https://github.com/2IMN00-16/HUEVisualizationCommon/issues/5). For a definition of events see [issue 4](https://github.com/2IMN00-16/HUEVisualizationCommon/issues/4). 
 
 ### Firing events
 The HUEVisualizer should fire events based on a grasp script. Events define which other events they reference. Additionally, they indicated for a given event whether they fire if the given task is fired. Using these two methods it should be possible to define chains of events. This is how I envision it working:
@@ -12,4 +12,4 @@ Suppose we have an event `e` that is contained in the mapping. We say `ce = {e}`
 If an Event `e`doesn't exist in that mapping yet, take all events `e'' : map.values` such that `e''.isFiredBy(e)`. Put all `e''` into `c`. Then `map.put(e, c)`. Continue with the previous situation, as `e->c` is now contained in the mapping.  
 
 ### Performing actions
-The HUEVisualizer should also turn Actions into an actual request to do something with a light. From the description of actions this should be relatively straightforward, except for the communication part. 
+The HUEVisualizer should also turn Actions into an actual request to do something with a light. From the [description of actions](https://github.com/2IMN00-16/HUEVisualizationCommon/issues/4) this should be relatively straightforward, except for the communication part. 
